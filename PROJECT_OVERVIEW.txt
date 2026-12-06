@@ -1,0 +1,5 @@
+NEMCHI — نمشي
+Application Java + Spring Boot + Thymeleaf + HTML/CSS de location de véhicules électriques en Tunisie.
+Tous les tarifs sont exprimés en dinars tunisiens (DT).
+Aucune base de données : stockage temporaire en ArrayList.
+Consultez README.md pour l’installation, les routes et les concepts Java.

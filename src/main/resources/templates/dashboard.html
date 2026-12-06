@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="fr" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Dashboard — NEMCHI</title><link rel="stylesheet" th:href="@{/css/style.css}"><link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"></head>
+<body class="app-bg">
+<div th:replace="~{fragments :: topbar}"></div>
+<main class="page-shell">
+    <div th:replace="~{fragments :: alerts}"></div>
+    <div class="page-heading"><div><div class="eyebrow">VUE D'ENSEMBLE</div><h1>Dashboard <em>NEMCHI.</em></h1><p>Suivez votre activité de location en un coup d'œil.</p></div><a class="btn btn-primary" th:href="@{/rentals/add}">+ Nouvelle location</a></div>
+    <section class="stats-grid">
+        <article class="stat-card"><span class="stat-icon">⚡</span><span class="stat-label">Véhicules au total</span><strong th:text="${totalVehicules}">0</strong><small>Dans votre flotte</small></article>
+        <article class="stat-card"><span class="stat-icon">✓</span><span class="stat-label">Disponibles</span><strong th:text="${disponibles}">0</strong><small>Prêts à partir</small></article>
+        <article class="stat-card"><span class="stat-icon">↗</span><span class="stat-label">Locations actives</span><strong th:text="${locationsActives}">0</strong><small>En cours actuellement</small></article>
+        <article class="stat-card"><span class="stat-icon">DT</span><span class="stat-label">Chiffre d'affaires</span><strong><span th:text="${#numbers.formatDecimal(chiffreAffaires,1,3)}">0.00</span> DT</strong><small>Locations non annulées</small></article>
+    </section>
+    <section class="panel">
+        <div class="panel-heading"><div><div class="eyebrow">ACTIVITÉ RÉCENTE</div><h2>Dernières locations</h2></div><a class="text-link" th:href="@{/rentals}">Tout afficher →</a></div>
+        <div class="table-wrap"><table><thead><tr><th>CLIENT</th><th>VÉHICULE</th><th>DÉBUT</th><th>DURÉE</th><th>TOTAL</th><th>STATUT</th></tr></thead>
+        <tbody><tr th:each="r : ${dernieresReservations}"><td class="strong" th:text="${r.client.nom}">Client</td><td th:text="${r.vehicule.marque + ' ' + r.vehicule.modele}">Véhicule</td><td th:text="${#temporals.format(r.dateDebut,'dd/MM/yyyy')}">Date</td><td th:text="${r.dureeJours + ' jours'}">2 jours</td><td class="strong" th:text="${#numbers.formatDecimal(r.prixTotal,1,3) + ' DT'}">0 DT</td><td><span class="status" th:classappend="${r.statut.name() == 'EN_COURS' ? ' status-live' : (r.statut.name() == 'TERMINEE' ? ' status-done' : ' status-cancel')}" th:text="${r.statut}">EN_COURS</span></td></tr>
+        <tr th:if="${#lists.isEmpty(dernieresReservations)}"><td colspan="6" class="empty-row">Aucune location enregistrée. Créez votre première réservation.</td></tr></tbody></table></div>
+    </section>
+    <div class="quick-links"><a class="quick-link" th:href="@{/vehicles}"><span>🚲</span><div><strong>Gérer les véhicules</strong><small>Ajouter, modifier ou supprimer</small></div><b>↗</b></a><a class="quick-link" th:href="@{/rentals}"><span>📋</span><div><strong>Gérer les locations</strong><small>Suivre les réservations et retours</small></div><b>↗</b></a></div>
+</main>
+<div th:replace="~{fragments :: footer}"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script><script th:src="@{/js/form-validation.js}"></script></body></html>
