@@ -1,5 +1,6 @@
 package com.greenmove.controller;
 
+import com.greenmove.model.StatutReservation;
 import com.greenmove.service.ReservationService;
 import com.greenmove.service.VehiculeService;
 import org.springframework.stereotype.Controller;
@@ -21,8 +22,12 @@ public class ReservationController {
     }
 
     @GetMapping
-    public String liste(Model model) {
-        model.addAttribute("reservations", reservationService.getToutesLesReservations());
+    public String liste(@RequestParam(required = false) StatutReservation statut, Model model) {
+        var reservations = statut == null
+                ? reservationService.getToutesLesReservations()
+                : reservationService.getReservationsParStatut(statut);
+        model.addAttribute("reservations", reservations);
+        model.addAttribute("statutSelectionne", statut == null ? "" : statut.name());
         return "rentals";
     }
 
