@@ -25,6 +25,13 @@ public class ReservationService {
                 .toList();
     }
 
+    public List<Reservation> getReservationsParStatut(StatutReservation statut) {
+        return reservations.stream()
+                .filter(reservation -> reservation.getStatut() == statut)
+                .sorted(Comparator.comparingInt(Reservation::getId).reversed())
+                .toList();
+    }
+
     public Optional<Reservation> trouverParId(int id) {
         return reservations.stream().filter(r -> r.getId() == id).findFirst();
     }
